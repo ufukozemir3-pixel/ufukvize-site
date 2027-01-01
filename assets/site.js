@@ -2,7 +2,8 @@ window.posta=d=>{const a=document.createElement('a');a.href='mailto:ufukvize3@gm
 window.formGonder=async(url,d)=>{if(!url)throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(url,{method:'POST',body:JSON.stringify(d),signal:c.signal});if(!(await r.json()).ok)throw 0}finally{clearTimeout(t)}};
 window.telOk=s=>{const n=s.replace(/\D/g,'');return n.length>=10&&n.length<=15};
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const nav=$('.nav'),mb=$('.mb');mb?.addEventListener('click',()=>mb.setAttribute('aria-expanded',nav.classList.toggle('open')));nav?.addEventListener('click',e=>{if(e.target.closest('.lk')){nav.classList.remove('open');mb?.setAttribute('aria-expanded',false)}});
+const nav=$('.nav'),mb=$('.mb'),menu=a=>{nav.classList.toggle('open',a);mb.setAttribute('aria-expanded',a);mb.textContent=a?'Kapat':'Menü'};
+if(mb){mb.addEventListener('click',()=>menu(!nav.classList.contains('open')));document.addEventListener('click',e=>{if(nav.classList.contains('open')&&(e.target.closest('.lk')||!e.target.closest('.nav')))menu(false)});document.addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)})}
 /* ülke pencereleri */
 const p=$$('.pen a');p.forEach(a=>{const f=()=>p.forEach(b=>b.classList.toggle('on',b==a));a.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')f()});a.addEventListener('focus',f)});
 /* süreç çizgisi */
